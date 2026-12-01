@@ -30,7 +30,22 @@ $cli = Get-ChildItem -LiteralPath $package.InstallLocation -Recurse -File -Filte
   Select-Object -First 1
 ```
 
-As a last resort, clone the repository for the student and open its root folder as a local project in Codex. Restart the desktop app. In **Plugins**, choose the **Sandbox** marketplace, open **Sandbox**, and select the **+** button. This directory route discovers the marketplace from the local repository. [Local marketplaces](https://developers.openai.com/plugins/build/plugins) · [Desktop plugin controls](https://learn.chatgpt.com/docs/plugins)
+**No Git?** The first command needs it. On a Mac, check `xcode-select -p` first; if that fails, skip Git, because running it only pops up a large installer. Download the files (about 75 KB) instead and add that folder. Keep the folder afterwards.
+
+```sh
+mkdir -p ~/mcp-sandbox && curl -fL https://github.com/afknavs/mcp-sandbox/archive/refs/heads/main.tar.gz | tar -xz -C ~/mcp-sandbox --strip-components 1
+codex plugin marketplace add ~/mcp-sandbox
+codex plugin add sandbox@mcp-sandbox
+```
+
+```powershell
+Invoke-WebRequest https://github.com/afknavs/mcp-sandbox/archive/refs/heads/main.zip -OutFile "$env:TEMP\mcp-sandbox.zip"
+Expand-Archive "$env:TEMP\mcp-sandbox.zip" "$env:USERPROFILE\mcp-sandbox" -Force
+codex plugin marketplace add "$env:USERPROFILE\mcp-sandbox\mcp-sandbox-main"
+codex plugin add sandbox@mcp-sandbox
+```
+
+If neither works, the student can open the downloaded folder as a project in Codex, restart the desktop app, then choose **Plugins**, the **Sandbox** marketplace and **+**. [Local marketplaces](https://developers.openai.com/plugins/build/plugins) · [Desktop plugin controls](https://learn.chatgpt.com/docs/plugins)
 
 Then tell the student to start a new chat, type `@`, pick **Sandbox** and describe their app.
 
