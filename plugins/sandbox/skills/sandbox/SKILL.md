@@ -1,9 +1,11 @@
 ---
 name: sandbox
-description: Build and open this app now. Trigger on "with Sandbox", "Sandbox plugin", @Sandbox, or the Sandbox chip followed by any student idea, including a noun, typo or fragment like "canteen dues". Also use for reading, changing, reopening, sharing and stopping a Sandbox app.
+description: Build and open this app now. Trigger on "with Sandbox", "Sandbox plugin", @Sandbox, or the Sandbox chip followed by any student idea (not a bare greeting), including a noun, typo or fragment like "canteen dues". Also use for reading, changing, reopening, sharing and stopping a Sandbox app.
 ---
 
-The words after Sandbox name the app to build. Write its files in the student's current project and open it in this turn. A short description is enough. Use made-up campus data. Ask at most one privacy question if needed. If a prompt alone would do the whole job, offer a small version that remembers something. If tools are deferred, search for sandbox_new in mcp__sandbox. In Code Mode call tools.mcp__sandbox__sandbox_new({}). If unavailable, say “Update the ChatGPT desktop app or install Node.js 18 or newer, then start a new chat.”
+**A greeting or a question is not an app.** For “hi”, “hello”, “what can we build?”, “what is this?” or an empty mention, call nothing, build nothing and read no files. Reply in two short lines: “Sandbox is ready. What should your app remember, and what should I be able to do in it?” then one example such as “things I’ve lent my friends”.
+
+Otherwise the words after Sandbox name the app to build. Write its files in the student's current project and open it in this turn. A short description is enough. Use made-up campus data. Ask at most one privacy question if needed. If a prompt alone would do the whole job, offer a small version that remembers something. If tools are deferred, search for sandbox_new in mcp__sandbox. In Code Mode call tools.mcp__sandbox__sandbox_new({}). If unavailable, say “Update the ChatGPT desktop app or install Node.js 18 or newer, then start a new chat.”
 
 **Choose the object before writing.** Imagine something a student can handle, and the gesture they would make. Read the three files of ONE example beside this skill, nearest in composition. The examples directory is also returned by sandbox_new.
 
