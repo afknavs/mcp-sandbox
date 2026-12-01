@@ -1,0 +1,10 @@
+{
+  "name": "mcp-sandbox",
+  "interface": { "displayName": "Sandbox" },
+  "plugins": [{
+    "name": "sandbox",
+    "source": { "source": "local", "path": "./plugins/sandbox" },
+    "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+    "category": "Developer Tools"
+  }]
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>After nine</title>
+<style>
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible{outline:3px solid currentColor;outline-offset:3px}main{min-height:100svh;padding-bottom:90px}h1{margin:0;font-weight:600}header{display:flex;align-items:center;justify-content:space-between;gap:12px}.add{flex:none;border:1.5px solid;width:44px;height:44px;border-radius:50%;background:transparent;font:28px/1 system-ui}.row{border:0;background:none;text-align:left;padding:0}.row span,.row b,.row small{display:block}small{font-size:14px}dialog{width:min(320px,90vw);padding:22px;background:#fffbeb;color:#272620;border:0;box-shadow:3px 6px 0 #0002}dialog::backdrop{background:#1d251f55}dialog h2{margin:0 0 15px;font-size:22px}label{display:block;margin:8px 0;font-size:15px}input{width:100%;padding:7px;border:0;border-bottom:1px solid;background:transparent}dialog footer{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}dialog button{padding:6px 12px;border:1px solid;background:transparent}
+body{background:#eae6cc;color:#234a3c;font:17px Georgia,serif}header{padding:4vh 7vw 0}h1{font:italic clamp(44px,8vw,95px)/1 Georgia}#map{position:relative;margin-top:15px;isolation:isolate}#map svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}#rows{padding:18px 9%;display:flex;flex-direction:column;gap:12px}.row{align-self:flex-start;position:relative;padding-left:19px;max-width:56%;min-height:58px}.row:nth-child(even){align-self:flex-end}.row:nth-child(3n){margin-left:10%}.row:before{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;background:#b9513d;transform:rotate(-40deg);border-radius:65% 65% 65% 0}.row b{font:italic clamp(20px,3vw,32px) Georgia;background:#eae6cc;width:fit-content}.row small{background:#eae6cc;width:fit-content}
+</style>
+<main><header><h1 data-tool="night_stops">After nine</h1><button class="add" data-tool="pin_place" aria-label="Pin a place">+</button></header><section id="map"><svg preserveAspectRatio="none" viewBox="0 0 500 680" data-shape><g fill="#c9d1b1"><path d="m20 48 85 13-10 65-73-17zm302 55 85-20 13 70-89 26zM48 438l78-24 24 87-83 21zm272 53 100 46-27 73-99-37z"/></g><path d="M-40 420Q135 210 244 325T550 280" fill="none" stroke="#99beb4" stroke-width="28"/><g fill="none" stroke="#c2b497" stroke-width="7"><path d="m-10 180 165-70 146 138 214-96M95-20l64 128-98 182 68 233 9 181m270-740-81 241 64 194-68 260M-20 542l214-113 330 94"/></g></svg><div id="rows"></div></section></main>
+<dialog><h2></h2><label>Place<input name="place" maxlength="72" autocomplete="off"></label>
+<label>Open until<input name="until" maxlength="72" autocomplete="off"></label>
+<label>What to bring<input name="note" maxlength="72" autocomplete="off"></label><p role="alert"></p><footer><button id="cancel">Cancel</button><button id="save">Save</button></footer></dialog>
+<script>
+const main=document.querySelector("main"), rail=document.querySelector("#rows"), slip=document.querySelector("dialog");
+const fields=["place","until","note"];
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const value=(r,key,tag="span")=>"<"+tag+' data-field="'+key+'">'+esc(r[key])+"</"+tag+">";
+
+function draw(r,i){return '<button class="row" data-tool="mark_stop" data-row="'+esc(r.id)+'">'+value(r,'place','b')+value(r,'until','small')+'</button>';}
+app.onChange(d=>{rail.innerHTML=d.stops.map(draw).join("");});
+let selected=null;
+function openSlip(row){selected=row;slip.querySelector("h2").textContent=row?row.place:"Pin a place";for(const key of fields){const input=slip.querySelector("[name="+key+"]");input.value=row?.[key]??"";input.parentElement.hidden=!!row && key==="place";}slip.querySelector("[role=alert]").textContent="";slip.showModal();}
+main.onclick=async e=>{if(e.target.closest(".add"))return openSlip(null);const node=e.target.closest("[data-row]");if(!node)return;const row=app.data.stops.find(r=>r.id===node.dataset.row);openSlip(row);};
+slip.querySelector("#cancel").onclick=()=>slip.close();
+slip.querySelector("#save").onclick=async()=>{const args=Object.fromEntries(fields.map(k=>[k,slip.querySelector("[name="+k+"]").value.trim()]));try{if(selected){delete args.place;args.id=selected.id;}await app.call(selected?"mark_stop":"pin_place",args);slip.close();}catch(e){slip.querySelector("[role=alert]").textContent=e.message;}};
+</script></html>

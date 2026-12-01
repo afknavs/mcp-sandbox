@@ -1,0 +1,42 @@
+{
+  "collections": {
+    "stops": [
+      {
+        "id": "r1",
+        "place": "Tea steps",
+        "until": "11 pm",
+        "note": "Flask"
+      },
+      {
+        "id": "r2",
+        "place": "Reading room",
+        "until": "1 am",
+        "note": "ID card"
+      },
+      {
+        "id": "r3",
+        "place": "Arts porch",
+        "until": "10 pm",
+        "note": "Lamp"
+      },
+      {
+        "id": "r4",
+        "place": "East court",
+        "until": "Midnight",
+        "note": "Mat"
+      },
+      {
+        "id": "r5",
+        "place": "Gate café",
+        "until": "11 pm",
+        "note": "Notebook"
+      },
+      {
+        "id": "r6",
+        "place": "Hostel den",
+        "until": "All night",
+        "note": "Earbuds"
+      }
+    ]
+  }
+}

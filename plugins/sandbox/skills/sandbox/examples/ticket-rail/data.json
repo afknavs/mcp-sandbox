@@ -1,0 +1,42 @@
+{
+  "collections": {
+    "rides": [
+      {
+        "id": "r1",
+        "rider": "Asha",
+        "stop": "Silk Board",
+        "time": "6:20"
+      },
+      {
+        "id": "r2",
+        "rider": "Nikhil",
+        "stop": "Gate 2",
+        "time": "6:35"
+      },
+      {
+        "id": "r3",
+        "rider": "Zoya",
+        "stop": "Market",
+        "time": "6:40"
+      },
+      {
+        "id": "r4",
+        "rider": "Riya",
+        "stop": "Depot",
+        "time": "7:05"
+      },
+      {
+        "id": "r5",
+        "rider": "Vijay",
+        "stop": "Museum",
+        "time": "7:10"
+      },
+      {
+        "id": "r6",
+        "rider": "Tara",
+        "stop": "Station",
+        "time": "7:30"
+      }
+    ]
+  }
+}
