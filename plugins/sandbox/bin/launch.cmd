@@ -9,6 +9,7 @@ if defined XDG_CACHE_HOME call :try "%XDG_CACHE_HOME%\codex-runtimes\codex-prima
 if defined USERPROFILE call :try "%USERPROFILE%\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe"
 if defined LOCALAPPDATA for /d %%D in ("%LOCALAPPDATA%\OpenAI\Codex\runtimes\cua_node\*") do call :try "%%~D\bin\node.exe"
 for %%F in (node.exe) do call :try "%%~$PATH:F"
+if not defined runtime for /f "usebackq delims=" %%P in (`powershell -NoProfile -Command "Get-AppxPackage -Name OpenAI.* | ForEach-Object { Get-ChildItem -LiteralPath $_.InstallLocation -Recurse -File -Filter node.exe -ErrorAction SilentlyContinue } | Select-Object -First 1 -ExpandProperty FullName"`) do call :try "%%P"
 if defined runtime goto run
 echo Update the ChatGPT desktop app or install Node.js 18 or newer, then start a new chat. 1>&2
 exit /b 127
