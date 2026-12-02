@@ -20,7 +20,7 @@ codex plugin add sandbox@mcp-sandbox            # Mac
 codex plugin add sandbox-windows@mcp-sandbox    # Windows
 ```
 
-**Reinstall or update** (also when the student says Sandbox's tools didn't start): run `codex plugin marketplace upgrade`, then add the right plugin again. On Windows, remove the Mac one first if it is there: `codex plugin remove sandbox@mcp-sandbox`. Restart the desktop app afterwards.
+**Reinstall or update** (also when the student says Sandbox's tools didn't start): run `codex plugin marketplace upgrade`, then add the right plugin again. If the marketplace came from a downloaded folder, download it again first (**No Git?** below); `upgrade` only refreshes Git copies. On Windows, remove the Mac one first if it is there: `codex plugin remove sandbox@mcp-sandbox`. Restart the desktop app afterwards.
 
 If the first command says Git is missing, use **No Git?** below. If the terminal cannot find `codex`, run the same commands with the desktop app’s bundled CLI.
 
