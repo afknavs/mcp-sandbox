@@ -47,12 +47,21 @@ function wipe() {
   if (!legend || !rest) return;
   const top=legend.getBoundingClientRect().bottom+4;
   const bottom=Math.min(innerHeight-75,rest.childElementCount?rest.getBoundingClientRect().top-4:innerHeight);
-  const objects=[...plane.querySelectorAll('.value,.tool')];
+  const all=[...plane.querySelectorAll('.value,.tool')];
+  const blocks=all.filter(el=>el.classList.contains('block'));
+  const loose=place(all.filter(el=>!el.classList.contains('block')));
+  // Several rows fighting for the same strip scatter their values until two
+  // rows read as one. Then show each row as one block, the way the AI gets it.
+  if (blocks.length>1 && loose.moved>loose.values*.3) place(all.filter(el=>!el.dataset.part));
+  function place(objects) {
+  for (const el of all) {el.style.visibility='hidden';el.inert=true;}
   const candidates=objects.filter(el=>Number(el.dataset.edge)>margin-10);
   // Some drawings put all the names along the left-hand margin. Carry their
   // values across at the same height when the reveal has no anchors of its own.
   const eligible=candidates.some(el=>el.classList.contains('value'))?new Set(candidates):new Set(objects);
   const taken=[],seen=new Set(),more=plane.querySelector('.overflow-values');
+  let values=0,moved=0;
+  const grouped=objects.some(el=>el.classList.contains('block'));
   more.replaceChildren();
   for (const el of objects) {
     el.style.visibility='hidden';el.inert=true;
@@ -67,7 +76,9 @@ function wipe() {
     // bounds layout work even when an app exposes hundreds of field bindings.
     const occupied=taken.slice().sort((a,b)=>a.top-b.top);
     const near=taken.slice().sort((a,b)=>Math.abs(a.left-x)-Math.abs(b.left-x)).slice(0,4);
-    for (const left of [x,margin,right-width,...near.flatMap(r=>[r.right+4,r.left-width-4])]) {
+    // Values side by side keep a clear gap, so two rows never read as one line.
+    const gap=16, vgap=grouped?12:3;
+    for (const left of [x,margin,right-width,...near.flatMap(r=>[r.right+gap,r.left-width-gap])]) {
       if (left<margin || left+width>right+.5) continue;
       let start=top;
       const consider=end=>{
@@ -76,13 +87,14 @@ function wipe() {
         if (!best || score<best.score) best={left,right:left+width,top:at,bottom:at+height,score};
       };
       for (const r of occupied) {
-        if(r.right+2<=left || r.left>=left+width+2) continue;
-        consider(r.top-3);start=Math.max(start,r.bottom+3);
+        if(r.right+gap<=left || r.left>=left+width+gap) continue;
+        consider(r.top-vgap);start=Math.max(start,r.bottom+vgap);
       }
       consider(bottom);
       if (best?.score===0) break;
     }
     if (signature) seen.add(signature);
+    if (!signature) {values++;if (!best || best.score>30) moved++;}
     if (!best) {
       const entry=element('div');
       if (signature) entry.append(toolEye(signature));else entry.append(...Array.from(el.childNodes,n=>n.cloneNode(true)));
@@ -93,6 +105,8 @@ function wipe() {
     el.style.visibility='visible';el.inert=false;
   }
   more.parentElement.hidden=!more.childElementCount;
+  return {values,moved};
+  }
 }
 function position(el,x,y,w,h) {
   el.style.left=x+'px';el.style.top=y+'px';
@@ -165,17 +179,22 @@ function project() {
     const row=rows.get(b.row);
     if (b.record || b.shape) shapes.push(shape(b));
     if (b.field && row && Object.hasOwn(row,b.field)) {
-      const label=rowLabel('value',b);
+      const label=rowLabel('value',b);label.dataset.part=1;
       label.append(value(row,b.field));content.push(label);
     }
     if (b.record && row) {
       const missing=Object.keys(row).filter(k=>k!=='id' && !rowFields.get(b.row)?.has(k));
       if (missing.length) {
         const label=rowLabel('value',b);
-        label.dataset.extra=b.row;
+        label.dataset.extra=b.row;label.dataset.part=1;
         for (const k of missing) label.append(value(row,k),element('br'));
         content.push(label);
       }
+      // The same row as one block, shown instead when rows crowd each other.
+      const block=rowLabel('value block',b);
+      for (const k of [...(rowFields.get(b.row) || []),...missing].filter(k=>Object.hasOwn(row,k)))
+        block.append(value(row,k),element('br'));
+      if (block.childElementCount) content.push(block);
     }
     if (b.tool) {
       const control=toolEye(b.tool);

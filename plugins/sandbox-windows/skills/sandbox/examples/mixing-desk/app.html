@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Soundcheck</title>
+<style>
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible{outline:3px solid currentColor;outline-offset:3px}main{min-height:100svh;padding-bottom:90px}h1{margin:0;font-weight:600}header{display:flex;align-items:center;justify-content:space-between;gap:12px}.add{flex:none;border:1.5px solid;width:44px;height:44px;border-radius:50%;background:transparent;font:28px/1 system-ui}.row{border:0;background:none;text-align:left;padding:0}.row span,.row b,.row small{display:block}small{font-size:14px}dialog{width:min(320px,90vw);padding:22px;background:#fffbeb;color:#272620;border:0;box-shadow:3px 6px 0 #0002}dialog::backdrop{background:#1d251f55}dialog h2{margin:0 0 15px;font-size:22px}label{display:block;margin:8px 0;font-size:15px}input{width:100%;padding:7px;border:0;border-bottom:1px solid;background:transparent}dialog footer{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}dialog button{padding:6px 12px;border:1px solid;background:transparent}
+body{background:#373e40;color:#faf0d1;font:16px system-ui}header{padding:6vh 6vw}h1{font-size:clamp(38px,6vw,84px);letter-spacing:-.07em}#rows{display:flex;flex-wrap:wrap;margin:0 4vw;background:#4e5656;border-block:7px solid #766349}.row{flex:1 0 11%;min-width:90px;text-align:center;border-right:1px solid #313838;padding:18px 5px;color:#faf1d3}.dial{display:block;width:28px;height:28px;margin:auto;border-radius:50%;background:#2c3435;border-top:4px solid #e6bf71}.fader{display:block;width:5px;height:clamp(118px,23vh,205px);background:#263030;margin:15px auto;position:relative}.fader:after{content:"";position:absolute;left:-12px;top:var(--level);width:29px;height:14px;background:#e2b66b;border-block:3px solid #9e8052}.row b{font:600 19px system-ui;background:#e8deba;color:#343a38;padding:4px;transform:rotate(-2deg)}.row small{margin:4px 0;font-size:14px}.row:nth-child(even) b{transform:rotate(2deg)}
+.strip-name{border:0;background:none;width:100%;padding:0}.fader-target{display:grid;place-items:center;margin:auto;width:48px;cursor:ns-resize;touch-action:manipulation}.fader-target:focus-visible{outline:2px solid #e6bf71}.fader-target .fader{pointer-events:none}.row{min-width:100px}
+</style>
+<main><header><h1 data-tool="mix">Soundcheck</h1><button class="add" data-tool="patch_in" aria-label="Patch in a player">+</button></header><section id="rows"></section></main>
+<dialog><h2></h2><label>Player<input name="player" maxlength="72" autocomplete="off"></label>
+<label>Instrument<input name="part" maxlength="72" autocomplete="off"></label>
+<label>Fader (0 to 10)<input name="level" maxlength="72" autocomplete="off"></label><p role="alert"></p><footer><button id="cancel">Cancel</button><button id="save">Save</button></footer></dialog>
+<script>
+const main=document.querySelector("main"), rail=document.querySelector("#rows"), slip=document.querySelector("dialog");
+const fields=["player","part","level"];
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const value=(r,key,tag="span")=>"<"+tag+' data-field="'+key+'">'+esc(r[key])+"</"+tag+">";
+
+function draw(r){
+  const level=Math.min(10,Math.max(0,Number(r.level)||0));
+  return '<div class="row" data-row="'+esc(r.id)+'"><i class="dial"></i>'+value(r,'part','small')+
+    '<div class="fader-target" role="slider" tabindex="0" aria-orientation="vertical" aria-label="'+esc(r.part)+' level" aria-valuemin="0" aria-valuemax="10" aria-valuenow="'+level+'" data-tool="set_level"><i class="fader" style="--level:'+((10-level)*9)+'%"></i></div>'+
+    '<button class="strip-name" data-tool="set_level">'+value(r,'player','b')+'</button>'+value(r,'level','small')+'</div>';
+}
+async function setLevel(row,level){
+  try{await app.call("set_level",{id:row.id,part:row.part,level:String(Math.max(0,Math.min(10,level)))});}
+  catch(e){openSlip(row);slip.querySelector("[role=alert]").textContent=e.message;}
+}
+main.onkeydown=e=>{
+  if(!e.target.matches('[role=slider]'))return;
+  const row=app.data.channels.find(r=>r.id===e.target.closest('[data-row]').dataset.row);
+  const level=Number(row.level)||0,actions={Home:0,End:10,ArrowUp:level+1,ArrowDown:level-1,ArrowLeft:level-1,ArrowRight:level+1};
+  if(Object.hasOwn(actions,e.key)){e.preventDefault();setLevel(row,actions[e.key]);}
+};
+app.onChange(d=>{
+  const focus=document.activeElement.matches('[role=slider]')?document.activeElement.closest('[data-row]').dataset.row:null;
+  rail.innerHTML=d.channels.map(draw).join("");
+  if(focus)rail.querySelector('[data-row="'+CSS.escape(focus)+'"] [role=slider]')?.focus();
+});
+let selected=null;
+function openSlip(row){selected=row;slip.querySelector("h2").textContent=row?row.player:"Patch in a player";for(const key of fields){const input=slip.querySelector("[name="+key+"]");input.value=row?.[key]??"";input.parentElement.hidden=!!row && key==="player";}slip.querySelector("[role=alert]").textContent="";slip.showModal();}
+main.onclick=async e=>{if(e.target.closest(".add"))return openSlip(null);const node=e.target.closest("[data-row]");if(!node)return;const row=app.data.channels.find(r=>r.id===node.dataset.row);const slider=e.target.closest(".fader-target");if(slider){const track=slider.querySelector(".fader").getBoundingClientRect();return setLevel(row,Math.round(10*(track.bottom-e.clientY)/track.height));}openSlip(row);};
+slip.querySelector("#cancel").onclick=()=>slip.close();
+slip.querySelector("#save").onclick=async()=>{const args=Object.fromEntries(fields.map(k=>[k,slip.querySelector("[name="+k+"]").value.trim()]));try{if(selected){delete args.player;args.id=selected.id;}await app.call(selected?"set_level":"patch_in",args);slip.close();}catch(e){slip.querySelector("[role=alert]").textContent=e.message;}};
+</script></html>

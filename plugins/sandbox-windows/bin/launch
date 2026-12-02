@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+entry=${0%/*}/../server/stdio.mjs
+resources=${CODEX_ELECTRON_RESOURCES_PATH:-}
+cli=${CODEX_CLI_PATH:-}
+cli_dir=${cli%/*}
+cache=${XDG_CACHE_HOME:-${HOME:-}/.cache}
+for runtime in "${CODEX_MCP_NODE_PATH:-}" "${CODEX_BROWSER_USE_NODE_PATH:-}" \
+  "$resources/cua_node/bin/node" "$cli_dir/cua_node/bin/node" "$cli_dir/../../cua_node/bin/node" \
+  "$cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node" \
+  "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node" "${HOME:-}/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node" \
+  "/Applications/Codex.app/Contents/Resources/cua_node/bin/node" \
+  "$(command -v node || true)" /opt/homebrew/bin/node /usr/local/bin/node
+do
+  if [ -x "$runtime" ] && "$runtime" -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 18 ? 0 : 1)' 2>/dev/null; then
+    exec "$runtime" "$entry" "$@"
+  fi
+done
+echo 'Update the ChatGPT desktop app or install Node.js 18 or newer, then start a new chat.' >&2
+exit 127

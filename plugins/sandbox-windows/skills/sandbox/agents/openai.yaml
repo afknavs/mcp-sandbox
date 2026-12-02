@@ -1,0 +1,6 @@
+interface:
+  display_name: "Sandbox"
+  short_description: "Build and open the local app you describe"
+  default_prompt: "Use the Sandbox plugin to build and open this app on my computer: things I lend"
+policy:
+  allow_implicit_invocation: true

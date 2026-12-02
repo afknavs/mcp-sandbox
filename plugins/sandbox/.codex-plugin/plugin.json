@@ -1,6 +1,6 @@
 {
   "name": "sandbox",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "Build and open the local app named after Sandbox, even a fragment or typo. Use the Sandbox skill and tools now.",
   "license": "MIT",
   "skills": "./skills/",

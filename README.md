@@ -12,14 +12,17 @@ Then click around in it, ask Codex to change something, and try **X-ray**. Use m
 
 ## For Codex
 
-When a student says “Add the Sandbox plugin from github.com/afknavs/mcp-sandbox”, ask for approval and run these in order.
+When a student says “Add the Sandbox plugin from github.com/afknavs/mcp-sandbox”, ask for approval and run these in order. **Windows gets its own copy, `sandbox-windows`.** Both show up as **Sandbox**.
 
 ```sh
 codex plugin marketplace add afknavs/mcp-sandbox
-codex plugin add sandbox@mcp-sandbox
+codex plugin add sandbox@mcp-sandbox            # Mac
+codex plugin add sandbox-windows@mcp-sandbox    # Windows
 ```
 
-If the terminal cannot find `codex`, run the same two commands with the desktop app’s bundled CLI.
+**Reinstall or update** (also when the student says Sandbox's tools didn't start): run `codex plugin marketplace upgrade`, then add the right plugin again. On Windows, remove the Mac one first if it is there: `codex plugin remove sandbox@mcp-sandbox`. Restart the desktop app afterwards.
+
+If the first command says Git is missing, use **No Git?** below. If the terminal cannot find `codex`, run the same commands with the desktop app’s bundled CLI.
 
 - **Mac**. Replace `codex` with `"/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex"`.
 - **Windows PowerShell**. Find `codex.exe` inside the installed desktop package, then use `& $cli.FullName` in place of `codex` in both commands. The Store install folder includes the version and architecture. This lookup uses the installed package location. [Windows package documentation](https://learn.chatgpt.com/docs/enterprise/windows-deployment)
@@ -42,10 +45,10 @@ codex plugin add sandbox@mcp-sandbox
 Invoke-WebRequest https://github.com/afknavs/mcp-sandbox/archive/refs/heads/main.zip -OutFile "$env:TEMP\mcp-sandbox.zip"
 Expand-Archive "$env:TEMP\mcp-sandbox.zip" "$env:USERPROFILE\mcp-sandbox" -Force
 codex plugin marketplace add "$env:USERPROFILE\mcp-sandbox\mcp-sandbox-main"
-codex plugin add sandbox@mcp-sandbox
+codex plugin add sandbox-windows@mcp-sandbox
 ```
 
-If neither works, the student can open the downloaded folder as a project in Codex, restart the desktop app, then choose **Plugins**, the **Sandbox** marketplace and **+**. [Local marketplaces](https://developers.openai.com/plugins/build/plugins) · [Desktop plugin controls](https://learn.chatgpt.com/docs/plugins)
+If neither works, the student can open the downloaded folder as a project in Codex, restart the desktop app, then choose **Plugins**, the **Sandbox** marketplace and **+** (on Windows, the one marked Windows). [Local marketplaces](https://developers.openai.com/plugins/build/plugins) · [Desktop plugin controls](https://learn.chatgpt.com/docs/plugins)
 
 Then tell the student to start a new chat, type `@`, pick **Sandbox** and describe their app.
 
@@ -53,7 +56,7 @@ Then tell the student to start a new chat, type `@`, pick **Sandbox** and descri
 
 Codex makes a folder ending in `-app` in your project. Keep its three files together. The local window normally opens at `http://localhost:4040`. If that port is busy, use the address Sandbox gives you. When the desktop Browser tool is available, Codex can open it beside the chat. You can always click the returned link. [Built-in browser](https://learn.chatgpt.com/docs/browser)
 
-Click the app to make a change. Ask Codex for the same change and watch for its mark. **X-ray** shows the fields and tools the AI can use. Drag the divider or use the arrow keys. Use an eye to hide a field or tool. The eye in the dock restores hidden entries. **Calls** shows the latest inputs and results. **H** gives you just the app. Tap the little handle to bring the dock back.
+Click the app to make a change. Ask Codex for the same change and watch for its mark. **X-ray** shows the fields and tools the AI can use. Drag the divider or use the arrow keys. Use an eye to hide a field or tool. The eye in the dock restores hidden entries. Hiding works on Sandbox's tools only: it can't take back what is already in the chat, and the same detail typed into another field stays visible. **Calls** shows the latest inputs and results. **H** gives you just the app. Tap the little handle to bring the dock back.
 
 Try “change the colour”, “add a field”, “open my other app”, or “stop”. Your rows and hidden choices travel with `data.json`. The next chat can list your apps. If you move a folder, give Codex its new location. Chats on the same computer share the currently open app. Opening another folder ends its predecessor’s live session.
 

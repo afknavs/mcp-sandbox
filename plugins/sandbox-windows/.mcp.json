@@ -1,0 +1,52 @@
+{
+  "mcpServers": {
+    "sandbox": {
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/s",
+        "/c",
+        "call",
+        "./bin/launch.cmd"
+      ],
+      "cwd": ".",
+      "env_vars": [
+        "CODEX_MCP_NODE_PATH",
+        "CODEX_BROWSER_USE_NODE_PATH",
+        "CODEX_ELECTRON_RESOURCES_PATH",
+        "CODEX_CLI_PATH",
+        "XDG_CACHE_HOME",
+        "HOME",
+        "USERPROFILE",
+        "LOCALAPPDATA",
+        "PATH",
+        "SANDBOX_HOME"
+      ],
+      "default_tools_approval_mode": "writes",
+      "startup_timeout_sec": 30,
+      "tools": {
+        "sandbox_new": {
+          "approval_mode": "approve"
+        },
+        "sandbox_list": {
+          "approval_mode": "approve"
+        },
+        "sandbox_read": {
+          "approval_mode": "approve"
+        },
+        "sandbox_open": {
+          "approval_mode": "prompt"
+        },
+        "sandbox_go_live": {
+          "approval_mode": "prompt"
+        },
+        "sandbox_stop": {
+          "approval_mode": "prompt"
+        },
+        "sandbox_call": {
+          "approval_mode": "prompt"
+        }
+      }
+    }
+  }
+}

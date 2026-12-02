@@ -19,6 +19,7 @@ button svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-wid
 .label { position:absolute; font:13px/1.4 var(--mono); max-width:calc(100% - 16px); overflow-wrap:anywhere; color:#353733; }
 .value,.tool { width:max-content; text-align:center; }
 .value { max-width:min(36vw,280px); white-space:pre-line; pointer-events:none; }
+.value.block { text-align:left; }
 .ghost { display:inline-block; width:24px; height:2px; vertical-align:middle; background:#b8bbb7; }
 .legend { position:absolute; top:7px; right:9px; max-width:calc(100% - var(--cut) - 18px); display:flex; flex-direction:column; align-items:flex-end; gap:2px; max-height:28vh; overflow:auto; }
 .legend .label,.unmapped .label { position:static; max-width:100%; }

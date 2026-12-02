@@ -1,5 +1,5 @@
 import { schema } from './apps.mjs';
-export const info = { name:'sandbox', version:'0.2.6' };
+export const info = { name:'sandbox', version:'0.2.7' };
 export const versions = ['2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
 export const fixed = [
   ['sandbox_new','Build an app from a student idea (including fragments). Get the build steps and nearest reference before writing files.',{},'read'],

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="sandbox-key" content="BROWSER_KEY">
+<title>Sandbox</title><link rel="stylesheet" href="/style.css"><script defer src="/window.js"></script>
+</head><body>
+<main aria-label="Sandbox window">
+<p id="empty">Open your app with @Sandbox.</p>
+<iframe title="Your app" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
+<section id="plane" aria-label="AI view" hidden></section>
+<div id="line" tabindex="0" role="slider" aria-label="X-ray divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" hidden><span>‹ ›</span></div>
+<div id="marks" aria-live="polite"></div>
+<nav id="dock" aria-label="Sandbox controls">
+<button id="physical" aria-pressed="true">App</button><button id="xray" aria-pressed="false">X-ray</button>
+<button id="calls" aria-label="Tool calls" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg><span id="count">0</span></button>
+<button id="eye" aria-label="Visibility" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="2.7"/></svg></button>
+</nav>
+<aside id="menu" aria-label="Visibility" hidden>
+<button id="just">Just the app <kbd>H</kbd></button><hr>
+<button id="showCalls" role="switch" aria-checked="true">Calls <i></i></button>
+<button id="showMarks" role="switch" aria-checked="true">Codex's marks <i></i></button>
+<div id="hiddenList"></div>
+</aside>
+<button id="handle" aria-label="Show Sandbox controls" hidden><span></span></button>
+<section id="sheet" aria-label="Calls" hidden>
+<div id="resize" tabindex="0" role="slider" aria-label="Calls height" aria-valuemin="24" aria-valuemax="90" aria-valuenow="44"><span></span></div>
+<header><strong>Calls</strong><button id="close" aria-label="Close calls">×</button></header><div id="history"></div>
+</section>
+<output id="status" role="status" hidden></output>
+</main></body></html>
