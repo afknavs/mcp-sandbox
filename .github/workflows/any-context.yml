@@ -17,6 +17,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-go@v5
+        if: runner.os == 'Linux'
+        with:
+          go-version: '1.27.3'
+          cache: false
+      - name: Rebuild the Windows launcher and compare every byte
+        if: runner.os == 'Linux'
+        run: |
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -buildvcs=false -ldflags='-s -w -buildid=' -o "$RUNNER_TEMP/launch.exe" tools/launcher_windows.go
+          cmp "$RUNNER_TEMP/launch.exe" plugins/sandbox/bin/launch.exe
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -39,3 +49,5 @@ jobs:
       - name: Test the declared launcher with and without Node on PATH
         shell: bash
         run: python tests/installed.py "$WORKSHOP_CLI"
+      - name: Exercise raw desktop executor startup
+        run: node tests/raw-launch.mjs

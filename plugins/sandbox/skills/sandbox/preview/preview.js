@@ -83,9 +83,9 @@ function render() {
       input.required = input.type !== 'checkbox'; inputs[name] = input; label.append(input); form.append(label);
     }
     const button = node('button',tool.kind === 'change' ? 'Approve simulated change' : 'Try read');
-    button.type = 'submit'; form.append(button);
-    form.onsubmit = async event => {
-      event.preventDefault();
+    button.type = 'button'; form.append(button);
+    button.onclick = async () => {
+      if (!form.reportValidity()) return;
       const args = Object.fromEntries(Object.entries(inputs).map(([name,i]) =>
         [name,i.type === 'checkbox' ? i.checked : i.type === 'number' ? i.valueAsNumber : i.value]));
       try { el('answer').textContent = JSON.stringify(await invoke(tool,args,true),null,2); }

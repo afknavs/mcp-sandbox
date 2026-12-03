@@ -157,6 +157,17 @@
   document.addEventListener('click',e=>{
     if (e.target.closest?.('a[href]')) e.preventDefault();
   },true);
+  // A script-only sandbox blocks native form submissions before onsubmit fires.
+  // Let the app handle a valid click locally without granting navigation or forms.
+  document.addEventListener('click', e => {
+    const button = e.target.closest?.('button,input');
+    if (e.defaultPrevented || !button?.form || button.type !== 'submit') return;
+    e.preventDefault();
+    const form = button.form;
+    if (button.formNoValidate || form.noValidate || form.reportValidity()) {
+      form.dispatchEvent(new SubmitEvent('submit', {bubbles:true,cancelable:true,submitter:button}));
+    }
+  });
   document.addEventListener('submit',e=>e.preventDefault(),true);
   addEventListener('DOMContentLoaded',()=>{
     const style=document.createElement('style');
