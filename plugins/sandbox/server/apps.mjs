@@ -57,7 +57,7 @@ export function isolate(source, call) {
       env: {}, cwd: path.dirname(worker), stdio: ['pipe', 'pipe', 'ignore'], windowsHide: true
     });
     let output = '', bytes = 0;
-    const timer = setTimeout(() => proc.kill('SIGKILL'), 1800);
+    const timer = setTimeout(() => proc.kill('SIGKILL'), 8000);
     proc.stdout.setEncoding('utf8').on('data', chunk => {
       bytes += Buffer.byteLength(chunk);
       if (bytes <= 1500000) output += chunk;

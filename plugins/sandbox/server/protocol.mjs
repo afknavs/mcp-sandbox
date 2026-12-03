@@ -1,5 +1,5 @@
 import { schema } from './apps.mjs';
-export const info = { name:'sandbox', version:'0.2.7' };
+export const info = { name:'sandbox', version:'0.3.0' };
 export const versions = ['2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
 export const fixed = [
   ['sandbox_new','Build an app from a student idea (including fragments). Get the build steps and nearest reference before writing files.',{},'read'],
@@ -28,7 +28,7 @@ export async function rpc(msg,{list,call,live=false}) {
     case 'initialize':
       result = {protocolVersion:versions.includes(p.protocolVersion)?p.protocolVersion:versions[0],
         capabilities:{tools:live ? {} : {listChanged:true}},serverInfo:info,
-        ...(!live && {instructions:'A bare greeting gets a short hello and asks what the app should remember; build nothing. A Sandbox mention plus a subject asks you to build and open it now. Discover sandbox_new first (in Code Mode, tools.mcp__sandbox__sandbox_new). Get its skill and examples, write three files, then sandbox_open. For follow-up questions and edits call the app tools through MCP, including for reads. A denied open did not open the app.'})};
+        ...(!live && {instructions:'A bare greeting gets a short hello and asks what the app should remember; build nothing. A Sandbox mention plus a subject asks you to build and open it now. Discover sandbox_new under mcp__sandbox or mcp__sandbox_windows. In Code Mode call whichever exists: tools.mcp__sandbox__sandbox_new or tools.mcp__sandbox_windows__sandbox_new. Get its skill and examples, write three files, then sandbox_open. For follow-up questions and edits call the app tools through MCP, including for reads. A denied open did not open the app.'})};
       break;
     case 'ping': result = {}; break;
     case 'tools/list': result = {tools:await list()}; break;

@@ -1,13 +1,13 @@
 {
   "name": "sandbox",
-  "version": "0.2.7",
-  "description": "Build and open the local app named after Sandbox, even a fragment or typo. Use the Sandbox skill and tools now.",
+  "version": "0.3.0",
+  "description": "Build and open a local app on Mac or Windows from the idea after Sandbox, even a fragment or typo. Use the Sandbox skill and tools now.",
   "license": "MIT",
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Sandbox",
-    "shortDescription": "Build and open this app on my computer",
+    "shortDescription": "Build and open a local app on Mac or Windows",
     "defaultPrompt": [
       "Use the Sandbox plugin to build and open this app on my computer: things I lend",
       "Use the Sandbox plugin to build and open this app on my computer: hostel wash slots",
