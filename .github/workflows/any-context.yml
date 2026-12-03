@@ -1,0 +1,41 @@
+name: Sandbox workshop check
+on:
+  push:
+    branches: [test/any-context, simpler]
+    paths-ignore: ['REPORT-any-context.md', 'evidence/**']
+permissions:
+  contents: read
+jobs:
+  installed:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install CLI and plugin into an empty home, without login
+        shell: bash
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          npm install -g @openai/codex@0.173.0
+          native=$(find "$(npm root -g)/@openai" -type f \( -name codex -o -name codex.exe \) | head -1)
+          test -n "$native"
+          export CODEX_HOME="$RUNNER_TEMP/student-codex"
+          mkdir -p "$CODEX_HOME"
+          echo "CODEX_HOME=$CODEX_HOME" >> "$GITHUB_ENV"
+          if [[ "$RUNNER_OS" == "Windows" ]]; then native=$(cygpath -w "$native"); fi
+          echo "WORKSHOP_CLI=$native" >> "$GITHUB_ENV"
+          codex --version
+          codex plugin marketplace add "$GITHUB_REPOSITORY" --ref "$BRANCH"
+          codex plugin add sandbox@mcp-sandbox
+      - name: Test the declared launcher with and without Node on PATH
+        shell: bash
+        run: python tests/installed.py "$WORKSHOP_CLI"
