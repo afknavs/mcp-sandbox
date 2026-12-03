@@ -1,0 +1,35 @@
+Mac rehearsal, 4 December 2026 IST
+Desktop bundle: codex-cli 0.173.0-alpha.4.1, ChatGPT sign-in.
+Sandbox: 0.3.0 from GitHub main 1f982e7. The app and daemon registry were disposable.
+Elapsed seconds below are from the start of each independent measurement.
+Only timings, tool names and fixture outcomes are retained here.
+
+Install commands:
+1.016   marketplace add afknavs/mcp-sandbox
+0.048   plugin add sandbox@mcp-sandbox
+Student wording, separate run in an empty workshop install profile:
+48.30   "Add the Sandbox plugin from github.com/afknavs/mcp-sandbox" to completion
+        Readback: version 0.3.0, enabled, sourceType git, github.com/afknavs/mcp-sandbox.git
+
+Fresh bundled-CLI student session (automatic approval reviewer):
+8.62    thread opened
+40.52–40.58   sandbox_new
+64.97–65.19   app files written in campus-notes-app
+68.60–72.74   sandbox_open completed; localhost:4040
+81.83–82.07   sandbox_read completed; six notes
+85.15–95.69   sandbox_call declined; review requested a specific note
+98.81   turn completed
+
+One follow-up with explicit approval for "Lab check-in":
+18.59–18.76   read_notes completed
+21.17–24.70   pin_note completed
+26.87–26.92   read_notes confirmed Lab check-in was the only pinned note
+30.69   turn completed
+
+Headless Chrome, cumulative from browser launch:
+8.101   local window rendered Lab check-in
+8.535   X-ray active, pin_note in its tool list
+9.443   Calls panel showed both read_notes and pin_note
+
+sandbox_stop succeeded. Localhost port 4040 stopped accepting connections.
+Before and after: same six marketplaces, no enabled or installed Sandbox in the default CLI profile.
