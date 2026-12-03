@@ -24,7 +24,7 @@ def verify(cli, plugin, work, bundled):
         if os.name != "nt":
             env["PATH"] = str(work)
         assert shutil.which("node", path=env["PATH"]) is None
-    proc = subprocess.Popen([cli, "app-server"], cwd=project, env=env, text=True,
+    proc = subprocess.Popen([cli, "app-server"], cwd=project, env=env, encoding="utf-8",
                             stdin=subprocess.PIPE, stdout=subprocess.PIPE)
     sequence = 0
 
@@ -81,8 +81,12 @@ def verify(cli, plugin, work, bundled):
             if opened:
                 call("sandbox_stop", {})
         finally:
-            proc.terminate()
-            proc.wait(timeout=15)
+            proc.stdin.close()
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.terminate()
+                proc.wait(timeout=10)
 
 
 if __name__ == "__main__":
@@ -91,6 +95,6 @@ if __name__ == "__main__":
     cache = Path(os.environ["CODEX_HOME"]) / "plugins/cache/mcp-sandbox/sandbox"
     plugin, = [p for p in cache.iterdir() if (p / ".mcp.json").is_file()]
     print("Installed Sandbox", plugin.name, flush=True)
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         for bundled in (False, True):
             verify(str(cli), plugin, Path(tmp) / str(bundled), bundled)
