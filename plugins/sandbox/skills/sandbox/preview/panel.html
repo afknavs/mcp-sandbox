@@ -2,14 +2,14 @@
 <title>Sandbox preview</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#193a33;background:#faf8ee;font:16px/1.45 system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid #9ea99b;gap:12px}
+header{order:2;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-top:1px solid #9ea99b;gap:12px}
 button,input{font:inherit}button{padding:6px 12px;background:#fffdf7;color:inherit;border:1px solid #648476;border-radius:5px;cursor:pointer}
 button[aria-expanded=true],form button{background:#224d41;color:white}iframe{border:0;min-height:0;flex:1;width:100%}
-section{overflow:auto;padding:12px 18px;max-height:58dvh;border-top:1px solid #9ea99b}h2{font-size:1em;margin:8px 0}
+section{order:1;overflow:auto;padding:12px 18px;max-height:58dvh;border-top:1px solid #9ea99b}h2{font-size:1em;margin:8px 0}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}label{display:inline-flex;gap:4px;margin:4px 12px 4px 0}form{padding:6px 0}input:not([type=checkbox]){width:10em;max-width:100%}output{display:block;white-space:pre-wrap}
 </style>
 <header><strong>Offline preview</strong><button id="toggle" aria-expanded="false" aria-controls="panel">X-ray</button></header>
 <iframe id="view" title="Your app" sandbox="allow-scripts"></iframe>
 <section id="panel" hidden><h2>What the simulated AI sees</h2>
-<div id="fields"></div><pre id="rows"></pre><h2>Tools it can use</h2><div id="actions"></div>
+<div id="fields"></div><details><summary>Visible records</summary><pre id="rows"></pre></details><h2>Tools it can use</h2><div id="actions"></div>
 <output id="answer" aria-live="polite"></output></section>
