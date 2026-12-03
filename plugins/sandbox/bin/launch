@@ -16,5 +16,5 @@ do
     exec "$runtime" "$entry" "$@"
   fi
 done
-echo 'Update the ChatGPT desktop app or install Node.js 18 or newer, then start a new chat.' >&2
+echo 'Sandbox could not find Node.js 18 or newer for the live window. Use the offline preview.' >&2
 exit 127

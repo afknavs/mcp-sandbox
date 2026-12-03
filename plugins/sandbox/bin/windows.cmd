@@ -12,7 +12,7 @@ for %%F in (node.exe) do call :try "%%~$PATH:F"
 if defined ProgramFiles call :try "%ProgramFiles%\nodejs\node.exe"
 if not defined runtime for /f "usebackq delims=" %%P in (`powershell -NoProfile -Command "Get-AppxPackage -Name OpenAI.* | ForEach-Object { Get-ChildItem -LiteralPath $_.InstallLocation -Recurse -File -Filter node.exe -ErrorAction SilentlyContinue } | Select-Object -First 1 -ExpandProperty FullName"`) do call :try "%%P"
 if defined runtime goto run
-echo Update the ChatGPT desktop app or install Node.js 18 or newer, then start a new chat. 1>&2
+echo Sandbox could not find Node.js 18 or newer for the live window. Use the offline preview. 1>&2
 exit /b 127
 :try
 if defined runtime exit /b
